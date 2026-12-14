@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kurt USA — Redesign concept v2 (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<style>
+/* =========================================================
+   KURT USA — IDENTITY v2 "WORKSHOP ARMOR"
+   Mass (wide heavy type) · Layers (stacked plates) · Stitch (double seam)
+   ========================================================= */
+:root{
+  --bone:#ECE9E2; --bone-2:#DEDAD0; --bone-3:#CFCABD;
+  --carbon:#121311; --carbon-2:#1D1E1B; --carbon-3:#2A2B27;
+  --drab:#5B5A45;            /* secondary: field olive drab, used for layer 02 only */
+  --signal:#E0531F;          /* single accent: impact / buy */
+  --ink:var(--carbon); --muted:#5C5A53; --line:rgba(18,19,17,.16);
+  --surface:var(--bone); --surface-2:var(--bone-2);
+  --header:64px;
+}
+.is-dark{
+  --ink:var(--bone); --muted:#A3A097; --line:rgba(236,233,226,.16);
+  --surface:var(--carbon); --surface-2:var(--carbon-2);
+  background:var(--carbon); color:var(--ink);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+
+/* ---------- Type system ---------- */
+.d-xl,.d-lg,.d-md,.d-sm{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.025em}
+.d-xl{font-size:clamp(3.2rem,8.4vw,8.6rem)}
+.d-lg{font-size:clamp(2.4rem,5.4vw,5.2rem)}
+.d-md{font-size:clamp(1.6rem,2.8vw,2.6rem)}
+.d-sm{font-size:1.25rem;line-height:1;letter-spacing:-.01em}
+.label{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.02em}
+.lede{font-size:1.15rem;color:var(--muted);max-width:34rem}
+.muted{color:var(--muted)} .signal{color:var(--signal)}
+
+/* ---------- Signature motifs ---------- */
+/* Double stitch seam (inset dashed lines) */
+.stitch{position:relative}
+.stitch::before,.stitch::after{content:"";position:absolute;pointer-events:none;border:1.5px dashed currentColor;opacity:.28}
+.stitch::before{inset:10px}
+.stitch::after{inset:15px;opacity:.16}
+/* Reinforced corner brackets */
+.bracket{position:relative}
+.bracket>i{position:absolute;width:18px;height:18px;border-color:var(--signal);border-style:solid;border-width:0;pointer-events:none}
+.bracket>i:nth-of-type(1){top:-1px;left:-1px;border-top-width:3px;border-left-width:3px}
+.bracket>i:nth-of-type(2){top:-1px;right:-1px;border-top-width:3px;border-right-width:3px}
+.bracket>i:nth-of-type(3){bottom:-1px;left:-1px;border-bottom-width:3px;border-left-width:3px}
+.bracket>i:nth-of-type(4){bottom:-1px;right:-1px;border-bottom-width:3px;border-right-width:3px}
+
+/* Buttons: layered plate that "takes the hit" on press */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:0 1.4rem;border:2px solid var(--carbon);background:var(--bone);color:var(--carbon);
+  font-stretch:112%;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;box-shadow:5px 5px 0 var(--carbon);transition:transform .12s cubic-bezier(.2,.9,.3,1),box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--carbon)}
+.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--carbon)}
+.btn-signal{background:var(--signal);color:#fff;border-color:var(--carbon)}
+.is-dark .btn{border-color:var(--bone);box-shadow:5px 5px 0 var(--signal)}
+.is-dark .btn:hover{box-shadow:7px 7px 0 var(--signal)}
+.btn-sm{min-height:40px;padding:0 .9rem;font-size:.72rem;box-shadow:3px 3px 0 var(--carbon)}
+.btn-sm:hover{box-shadow:4px 4px 0 var(--carbon)}
+
+.wrap{padding-inline:clamp(1rem,4vw,3rem)}
+.rule{border-top:2px solid var(--ink)}
+.hair{border-top:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--signal)}
+
+/* Photo frames with art-directed fallback */
+.ph{position:relative;overflow:hidden;background:var(--bone-2)}
+.is-dark .ph{background:var(--carbon-2)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.contain img{object-fit:contain;padding:6%}
+.ph.missing img{display:none}
+.ph.missing::after{content:attr(data-shot);position:absolute;inset:0;display:flex;align-items:flex-end;padding:1rem;
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);
+  background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(127,127,120,.12) 10px 11px)}
+
+/* ---------- Concept banner + header ---------- */
+.concept{background:var(--signal);color:#fff;text-align:center;padding:.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem}
+.utility{background:var(--carbon);color:var(--bone);display:flex;justify-content:center;gap:2rem;padding:.5rem 1rem;flex-wrap:wrap}
+.utility span{display:flex;align-items:center;gap:.5rem}
+.utility span::before{content:"";width:6px;height:6px;background:var(--signal)}
+header.site{position:sticky;top:0;z-index:50;height:var(--header);background:var(--bone);border-bottom:2px solid var(--carbon);display:flex;align-items:center;gap:1.5rem}
+.logo{display:flex;align-items:center;gap:.6rem}
+.logo-mark{width:38px;height:38px;background:var(--carbon);color:var(--bone);display:grid;place-items:center;font-stretch:125%;font-weight:900;font-size:1.05rem;box-shadow:3px 3px 0 var(--signal)}
+.logo-word{font-stretch:125%;font-weight:900;font-size:1.35rem;letter-spacing:-.02em;line-height:1}
+.logo-word small{display:block;font-family:'JetBrains Mono';font-weight:500;font-size:.6rem;letter-spacing:.06em;color:var(--muted)}
+nav.primary{display:flex;gap:1.6rem;margin-left:1rem}
+nav.primary a{font-stretch:112%;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:.3rem 0;border-bottom:3px solid transparent}
+nav.primary a:hover{border-color:var(--signal)}
+.search{flex:1;max-width:340px;margin-left:auto;display:flex;align-items:center;border:2px solid var(--carbon);height:42px;background:#fff}
+.search input{flex:1;border:0;background:transparent;padding:0 .8rem;font:inherit;font-size:.9rem;min-width:0}
+.search input:focus{outline:none}
+.search span{padding:0 .8rem;font-family:'JetBrains Mono';font-size:.7rem;color:var(--muted)}
+.cart-btn{height:42px;padding:0 1rem;border:2px solid var(--carbon);font-stretch:112%;font-weight:800;font-size:.78rem;letter-spacing:.06em;display:flex;align-items:center;gap:.5rem;background:var(--carbon);color:var(--bone)}
+.cart-btn b{background:var(--signal);color:#fff;min-width:22px;height:22px;display:grid;place-items:center;font-size:.72rem}
+.menu-btn{display:none;height:42px;width:42px;border:2px solid var(--carbon);font-weight:900}
+@media (max-width:1023px){nav.primary,.search{display:none}.menu-btn{display:grid;place-items:center;margin-left:auto}}
+
+/* Mobile menu */
+#mobile-menu{position:fixed;inset:0;z-index:85;background:var(--carbon);color:var(--bone);transform:translateY(-100%);display:flex;flex-direction:column;padding:1.2rem}
+#mobile-menu a{font-stretch:125%;font-weight:900;font-size:2rem;text-transform:uppercase;padding:.7rem 0;border-bottom:1px solid rgba(236,233,226,.15);display:flex;justify-content:space-between}
+#mobile-menu a span{font-family:'JetBrains Mono';font-size:.8rem;color:var(--signal);font-weight:500}
+
+/* ---------- HERO ---------- */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:calc(100vh - var(--header) - 70px);border-bottom:2px solid var(--carbon)}
+.hero-copy{padding:clamp(2rem,5vw,4.5rem) clamp(1rem,4vw,3rem);display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem;border-right:2px solid var(--carbon)}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:block}
+.hero h1 .hit{color:var(--signal)}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--carbon)}
+.proof div{padding:1rem 1rem 0 0}
+.proof b{display:block;font-stretch:125%;font-weight:900;font-size:1.5rem;line-height:1}
+.proof small{font-size:.78rem;color:var(--muted);line-height:1.3;display:block;margin-top:.35rem}
+.hero-stage{position:relative;background:var(--bone-2);overflow:hidden;display:grid;place-items:center;padding:3rem}
+.stack{position:relative;width:min(100%,460px);aspect-ratio:4/5}
+.plate{position:absolute;inset:0}
+.plate-3{background:var(--signal)}
+.plate-2{background:var(--drab)}
+.plate-1{background:var(--bone);border:2px solid var(--carbon)}
+.plate-1 .ph{position:absolute;inset:0;background:transparent}
+.layer-tag{position:absolute;background:var(--carbon);color:var(--bone);padding:.35rem .6rem;white-space:nowrap;opacity:0}
+.stage-meta{position:absolute;left:1rem;right:1rem;bottom:1rem;display:flex;justify-content:space-between;color:var(--muted)}
+.stage-meta.top{top:1rem;bottom:auto}
+@media (max-width:1023px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-copy{border-right:0;border-bottom:2px solid var(--carbon)}
+  .proof{grid-template-columns:repeat(2,1fr)}
+  .hero-stage{padding:2.5rem 2rem 3.5rem}
+}
+
+/* ---------- Category index ---------- */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;padding-block:clamp(3rem,7vw,5.5rem) 2rem}
+.index-row{display:grid;grid-template-columns:70px 1fr auto 40px;align-items:center;gap:1.5rem;padding:1.4rem clamp(1rem,4vw,3rem);border-top:1px solid var(--line);position:relative;overflow:hidden;isolation:isolate}
+.index-row::before{content:"";position:absolute;inset:0;background:var(--carbon);transform:scaleY(0);transform-origin:bottom;z-index:-1;transition:transform .22s cubic-bezier(.7,0,.2,1)}
+.index-row .idx{font-family:'JetBrains Mono';color:var(--signal);font-weight:700}
+.index-row .arrow{font-weight:900;font-size:1.4rem;transition:transform .2s}
+.index-row .thumb{display:none}
+@media (hover:hover){
+  .index-row:hover{color:var(--bone)}
+  .index-row:hover::before{transform:scaleY(1)}
+  .index-row:hover .muted{color:#A3A097}
+  .index-row:hover .arrow{transform:translateX(6px);color:var(--signal)}
+}
+.index-row:last-child{border-bottom:2px solid var(--carbon)}
+#cursor-preview{position:fixed;top:0;left:0;width:300px;aspect-ratio:4/5;z-index:60;pointer-events:none;opacity:0;border:2px solid var(--carbon);box-shadow:8px 8px 0 var(--signal);background:var(--bone-2)}
+#cursor-preview .ph{position:absolute;inset:0}
+@media (max-width:1023px){
+  .index-row{grid-template-columns:44px 1fr 30px;gap:1rem}
+  .index-row .meta{display:none}
+  .index-row .thumb{display:block;grid-column:2/4;aspect-ratio:16/9;margin-top:.5rem}
+  #cursor-preview{display:none}
+}
+
+/* ---------- Layers of protection (pinned) ---------- */
+.layers{position:relative;border-top:2px solid var(--carbon)}
+.layers-inner{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;align-items:center;gap:3rem;padding-block:4rem}
+.cut{position:relative;aspect-ratio:1/1;width:min(100%,520px);margin-inline:auto}
+.cut .sheet{position:absolute;left:8%;right:8%;height:22%;top:39%;border:2px solid var(--bone);display:flex;align-items:center;justify-content:center}
+.cut .s1{background:var(--carbon-3)}
+.cut .s2{background:var(--drab)}
+.cut .s3{background:var(--bone-3);border-color:var(--carbon);color:var(--carbon)}
+.cut .sheet span{font-family:'JetBrains Mono';font-size:.72rem;letter-spacing:.06em}
+.tooth{position:absolute;left:50%;top:0;width:64px;margin-left:-32px;height:34%;}
+.tooth svg{width:100%;height:100%}
+.layer-list li{list-style:none;display:grid;grid-template-columns:48px 1fr;gap:1rem;padding:1.3rem 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .25s}
+.layer-list li.on{opacity:1}
+.layer-list li b{font-family:'JetBrains Mono';color:var(--signal)}
+.layer-list h3{margin-bottom:.3rem}
+.todo{display:inline-block;margin-top:.4rem;font-family:'JetBrains Mono';font-size:.68rem;color:var(--signal);border:1px dashed var(--signal);padding:.1rem .4rem}
+@media (max-width:1023px){.layers-inner{grid-template-columns:1fr;min-height:0}}
+
+/* ---------- Suit lineup (sticky split) ---------- */
+.lineup{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--carbon)}
+.lineup-visual{position:sticky;top:var(--header);height:calc(100vh - var(--header));border-right:2px solid var(--carbon);overflow:hidden;background:var(--bone-2)}
+.lineup-visual .ph{position:absolute;inset:0;clip-path:inset(100% 0 0 0);background:var(--bone-2)}
+.lineup-visual .ph.active{clip-path:inset(0 0 0 0)}
+.lineup-visual .counter{position:absolute;top:1.2rem;left:1.2rem;z-index:5;background:var(--carbon);color:var(--bone);padding:.4rem .7rem}
+.lineup-visual .counter b{color:var(--signal)}
+.model{min-height:88vh;padding:clamp(2rem,6vw,5rem) clamp(1rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center;gap:1.4rem;border-bottom:1px solid var(--line)}
+.model .m-ph{display:none}
+.model .price{font-family:'JetBrains Mono';font-weight:700;font-size:1.3rem}
+.model dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.5rem;border-top:2px solid var(--ink);padding-top:1rem;max-width:30rem}
+.model dt{font-family:'JetBrains Mono';font-size:.75rem;color:var(--muted);text-transform:uppercase}
+.model dd{font-size:.95rem}
+@media (max-width:1023px){
+  .lineup{grid-template-columns:1fr}
+  .lineup-visual{display:none}
+  .model{min-height:0}
+  .model .m-ph{display:block;aspect-ratio:4/5;max-height:70vh;border:2px solid var(--carbon)}
+}
+
+/* ---------- Loadout builder ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;padding-block:1.2rem}
+.chip{min-height:44px;padding:0 1rem;border:2px solid var(--carbon);font-stretch:112%;font-weight:800;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.chip[aria-pressed="true"]{background:var(--carbon);color:var(--bone);box-shadow:4px 4px 0 var(--signal)}
+.kitbar{position:sticky;top:var(--header);z-index:30;background:var(--carbon);color:var(--bone);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.8rem clamp(1rem,4vw,3rem)}
+.kitbar .stats{display:flex;gap:1.6rem;flex-wrap:wrap}
+.kitbar strong{color:var(--signal)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);border-left:1px solid var(--line)}
+.card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;background:var(--bone)}
+.card.hidden{display:none}
+.card .ph{aspect-ratio:1/1;border-bottom:1px solid var(--line)}
+.card .body{padding:1rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.card h3{font-stretch:100%;font-weight:700;font-size:1rem;line-height:1.25;text-transform:none;letter-spacing:0}
+.card .tags{font-family:'JetBrains Mono';font-size:.66rem;color:var(--muted)}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding-top:.7rem;border-top:1px solid var(--line)}
+.card .price{font-family:'JetBrains Mono';font-weight:700}
+.kit-toggle{display:flex;align-items:center;gap:.45rem;font-family:'JetBrains Mono';font-size:.7rem;cursor:pointer}
+.kit-toggle input{appearance:none;width:20px;height:20px;border:2px solid var(--carbon);display:grid;place-items:center;cursor:pointer}
+.kit-toggle input:checked{background:var(--signal);border-color:var(--signal)}
+.kit-toggle input:checked::after{content:"✓";color:#fff;font-size:.75rem;font-weight:900}
+@media (max-width:1279px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:767px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- Marquee + Field strip ---------- */
+.marquee{overflow:hidden;border-block:2px solid var(--carbon);background:var(--signal);color:var(--carbon);padding:1rem 0}
+.marquee-track{display:flex;width:max-content;will-change:transform}
+.marquee-track span{font-stretch:125%;font-weight:900;font-size:clamp(1.6rem,3.4vw,3rem);text-transform:uppercase;padding-right:2.5rem;white-space:nowrap;display:flex;align-items:center;gap:2.5rem}
+.marquee-track span::after{content:"";width:.55em;height:.55em;background:var(--carbon);transform:rotate(45deg)}
+.field{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:2rem clamp(1rem,4vw,3rem) 3rem;scrollbar-width:thin}
+.field .ph{flex:0 0 clamp(240px,26vw,380px);aspect-ratio:3/4;scroll-snap-align:start;border:2px solid var(--bone)}
+
+/* ---------- Custom shop ---------- */
+.custom{display:grid;grid-template-columns:1.2fr 1fr;gap:0}
+.custom-copy{padding:clamp(3rem,7vw,6rem) clamp(1rem,4vw,3rem)}
+.steps{counter-reset:s;display:grid;gap:0;margin:2rem 0 2.5rem;max-width:34rem}
+.steps li{list-style:none;display:grid;grid-template-columns:56px 1fr;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font-family:'JetBrains Mono';font-weight:700;color:var(--signal)}
+.custom-visual{margin:clamp(1.5rem,4vw,3rem);border:2px solid var(--bone);min-height:420px}
+.swatches{display:flex;gap:.6rem;position:absolute;left:1.5rem;bottom:1.5rem;z-index:3}
+.sw{width:42px;height:42px;border:2px solid var(--bone)}
+.sw[aria-pressed="true"]{outline:3px solid var(--signal);outline-offset:3px}
+#tint{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.0;z-index:2;pointer-events:none}
+#wipe{position:absolute;inset:0;background:var(--signal);z-index:4;clip-path:polygon(0 0,0 0,0 100%,0 100%);pointer-events:none}
+@media (max-width:1023px){.custom{grid-template-columns:1fr}}
+
+/* ---------- Trust pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--carbon)}
+.pillars>div{padding:2.2rem clamp(1rem,2.5vw,2rem);border-right:1px solid var(--line)}
+.pillars>div:last-child{border-right:0}
+.pillars .big{font-stretch:125%;font-weight:900;font-size:clamp(2.4rem,4vw,3.6rem);line-height:.9;margin-bottom:.8rem}
+@media (max-width:1023px){.pillars{grid-template-columns:1fr 1fr}.pillars>div:nth-child(2){border-right:0}.pillars>div{border-bottom:1px solid var(--line)}}
+
+/* ---------- Footer ---------- */
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem;padding-block:3.5rem}
+footer h4{margin-bottom:1rem;color:var(--signal)}
+footer li{list-style:none;margin:.45rem 0;font-size:.95rem}
+footer li a:hover{color:var(--signal)}
+.news{display:flex;border:2px solid var(--bone);margin-top:.8rem}
+.news input{flex:1;background:transparent;border:0;color:var(--bone);padding:.8rem;font:inherit;min-width:0}
+.news input:focus{outline:none}
+.news button{background:var(--signal);color:#fff;padding:0 1.1rem;font-weight:800;font-stretch:112%;letter-spacing:.06em}
+.giant{font-stretch:125%;font-weight:900;font-size:clamp(4rem,17vw,16rem);line-height:.8;letter-spacing:-.04em;text-transform:uppercase;color:var(--carbon-2);-webkit-text-stroke:1px rgba(236,233,226,.14);padding:0 clamp(1rem,4vw,3rem) 1rem;white-space:nowrap;overflow:hidden}
+@media (max-width:1023px){footer .cols{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){footer .cols{grid-template-columns:1fr}}
+
+/* ---------- Cart drawer + toast ---------- */
+#backdrop{position:fixed;inset:0;background:rgba(18,19,17,.6);z-index:70;opacity:0;visibility:hidden}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:80;transform:translateX(100%);display:flex;flex-direction:column;border-left:2px solid var(--signal)}
+#drawer header{height:var(--header);display:flex;align-items:center;justify-content:space-between;padding:0 1.2rem;border-bottom:1px solid var(--line)}
+#cart-items{flex:1;overflow-y:auto;padding:0 1.2rem}
+.c-item{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;padding:1rem 0;border-bottom:1px solid var(--line);align-items:start}
+.c-item .ph{width:64px;height:64px}
+.qty{display:inline-flex;border:1px solid var(--line);margin-top:.5rem}
+.qty button{width:32px;height:32px}
+.qty span{min-width:28px;display:grid;place-items:center;font-family:'JetBrains Mono';font-size:.8rem}
+#drawer footer{padding:1.2rem;border-top:1px solid var(--line);display:grid;gap:.9rem;background:var(--carbon-2)}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,20px);z-index:95;background:var(--carbon);color:var(--bone);border:2px solid var(--signal);padding:.8rem 1.1rem;opacity:0;pointer-events:none;font-family:'JetBrains Mono';font-size:.8rem}
+
+@media (max-width:600px){.utility{gap:1rem;font-size:.68rem}.utility span:nth-child(3){display:none}.concept{font-size:.62rem}}
+.plate-2{transform:translate(12px,12px)}.plate-3{transform:translate(24px,24px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="concept">REDESIGN CONCEPT v2 — MOCKUP FOR REVIEW · NOT THE OFFICIAL STORE · CHECKOUT DISABLED</div>
+<div class="utility mono">
+  <span>HANDMADE IN SAN ANTONIO, TX</span>
+  <span>SINCE 2003</span>
+  <span>VETERAN-OWNED</span>
+</div>
+
+<header class="site wrap">
+  <a href="#top" class="logo" aria-label="Kurt USA home">
+    <span class="logo-mark">K</span>
+    <span class="logo-word">KURT USA<small>K9 PROTECTION · MFG.</small></span>
+  </a>
+  <nav class="primary" aria-label="Primary">
+    <a href="#lineup">Bite Suits</a>
+    <a href="#catalog">Shop Gear</a>
+    <a href="#loadout">Kits</a>
+    <a href="#custom">Custom Shop</a>
+  </nav>
+  <label class="search">
+    <input type="search" placeholder="Search sleeves, suits, tugs…" aria-label="Search products" />
+    <span>⌘K</span>
+  </label>
+  <button class="menu-btn" id="menu-open" aria-label="Open menu">☰</button>
+  <button class="cart-btn" id="cart-open" aria-label="Open cart">CART <b id="cart-count">0</b></button>
+</header>
+
+<div id="mobile-menu" aria-hidden="true">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+    <span class="label">MENU</span>
+    <button class="btn btn-sm" id="menu-close">CLOSE ✕</button>
+  </div>
+  <a href="#lineup">Bite Suits <span>01</span></a>
+  <a href="#catalog">Shop Gear <span>02</span></a>
+  <a href="#loadout">Kits <span>03</span></a>
+  <a href="#custom">Custom Shop <span>04</span></a>
+  <a href="#contact">Contact <span>05</span></a>
+</div>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-copy">
+    <div>
+      <div class="eyebrow label">Demanet bite suits &amp; K9 training gear</div>
+      <h1 class="d-xl">
+        <span class="ln"><span>Built to</span></span>
+        <span class="ln"><span>take the</span></span>
+        <span class="ln"><span class="hit">bite.</span></span>
+      </h1>
+      <p class="lede" style="margin-top:1.6rem">Protection gear cut and stitched by hand in San Antonio for decoys, trainers and working K9 units — from a puppy's first tug to a full PSA suit.</p>
+    </div>
+    <div>
+      <div class="hero-ctas">
+        <a class="btn btn-signal" href="#lineup">Shop bite suits →</a>
+        <a class="btn" href="#catalog">Shop training gear</a>
+      </div>
+      <div class="proof" style="margin-top:2.2rem">
+        <div><b>2003</b><small>Making gear &amp; selling Demanet suits</small></div>
+        <div><b>USA</b><small>Handmade, hand-selected materials</small></div>
+        <div><b>VET</b><small>Veteran-owned business</small></div>
+        <div><b>K9</b><small>Bought by military &amp; police units</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stage">
+    <div class="stage-meta top mono"><span>FIG.01 — PSA DEMANET SUIT</span><span class="signal">$1,695</span></div>
+    <div class="stack" id="stack">
+      <div class="plate plate-3"></div>
+      <div class="plate plate-2"></div>
+      <div class="plate plate-1 bracket"><i></i><i></i><i></i><i></i>
+        <div class="ph contain" data-shot="SHOT: PSA suit, full body, front, clean bone backdrop">
+          <img data-src="psa-demanet-suit-1.webp" alt="PSA Demanet bite suit" />
+        </div>
+      </div>
+      <span class="layer-tag mono" data-t="1" style="right:-8%;top:12%">01 · OUTER SHELL</span>
+      <span class="layer-tag mono" data-t="2" style="left:-10%;top:48%">02 · IMPACT PADDING</span>
+      <span class="layer-tag mono" data-t="3" style="right:-6%;bottom:10%">03 · LINER</span>
+    </div>
+    <div class="stage-meta mono"><span>SCROLL ↓ TO SEPARATE LAYERS</span><span>SAN ANTONIO TX 78233</span></div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY INDEX ================= -->
+<section id="catalog">
+  <div class="sec-head wrap">
+    <div>
+      <div class="eyebrow label">Shop by category</div>
+      <h2 class="d-lg">The full<br/>equipment list</h2>
+    </div>
+    <p class="lede">Everything a decoy or handler needs, organized the way you train — not buried in a mega-menu.</p>
+  </div>
+  <div id="index-list"></div>
+  <div id="cursor-preview" aria-hidden="true"><div class="ph contain" id="preview-ph"><img alt="" /></div></div>
+</section>
+
+<!-- ================= LAYERS OF PROTECTION ================= -->
+<section class="layers is-dark" id="layers">
+  <div class="layers-inner wrap">
+    <div class="cut" id="cut">
+      <div class="tooth" id="tooth" aria-hidden="true">
+        <svg viewBox="0 0 64 120"><path d="M8 0 H56 V60 L32 120 L8 60 Z" fill="#ECE9E2"/><path d="M8 0 H56 V60 L32 120 L8 60 Z" fill="none" stroke="#E0531F" stroke-width="2"/></svg>
+      </div>
+      <div class="sheet s1" data-l="0"><span>01 · OUTER SHELL</span></div>
+      <div class="sheet s2" data-l="1"><span>02 · IMPACT PADDING</span></div>
+      <div class="sheet s3" data-l="2"><span>03 · INNER LINER</span></div>
+    </div>
+    <div>
+      <div class="eyebrow label">Anatomy of a bite suit</div>
+      <h2 class="d-lg" style="margin-bottom:2rem">Every bite<br/>meets three<br/>walls.</h2>
+      <ol class="layer-list" id="layer-list">
+        <li data-l="0"><b>01</b><div><h3 class="d-sm">Outer shell</h3><p class="muted">Bite-resistant fabric chosen for grip and durability, closed with reinforced, multi-row seams.</p><span class="todo">SPEC TO CONFIRM WITH KURT: fabric + weight</span></div></li>
+        <li data-l="1"><b>02</b><div><h3 class="d-sm">Impact padding</h3><p class="muted">Spreads the force of the bite so the decoy can keep working the dog, rep after rep.</p><span class="todo">SPEC TO CONFIRM: material + thickness</span></div></li>
+        <li data-l="2"><b>03</b><div><h3 class="d-sm">Inner liner</h3><p class="muted">Keeps the suit comfortable and mobile through long sessions in Texas heat.</p><span class="todo">SPEC TO CONFIRM</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUIT LINEUP ================= -->
+<section id="lineup">
+  <div class="sec-head wrap">
+    <div>
+      <div class="eyebrow label">Demanet bite suits</div>
+      <h2 class="d-lg">Pick your<br/>level of armor</h2>
+    </div>
+    <p class="lede">Each suit is built to order. Scroll the lineup — the photo follows you.</p>
+  </div>
+  <div class="lineup">
+    <div class="lineup-visual" id="lineup-visual">
+      <div class="counter mono">SUIT <b id="lineup-n">01</b> / 05</div>
+    </div>
+    <div id="lineup-models"></div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- ================= LOADOUT BUILDER ================= -->
+<section id="loadout">
+  <div class="sec-head wrap">
+    <div>
+      <div class="eyebrow label">Kit builder</div>
+      <h2 class="d-lg">Build your<br/>field kit</h2>
+    </div>
+    <p class="lede">Choose your discipline. We pre-select a starter kit — untick what you already own and add the rest in one go.</p>
+  </div>
+  <div class="filters wrap" id="filters" role="group" aria-label="Filter by discipline"></div>
+  <div class="kitbar mono">
+    <div class="stats">
+      <span>DISCIPLINE: <strong id="k-disc">ALL</strong></span>
+      <span>IN KIT: <strong id="k-count">0</strong></span>
+      <span>KIT TOTAL: <strong id="k-total">$0</strong></span>
+    </div>
+    <button class="btn btn-sm btn-signal" id="add-kit" style="box-shadow:3px 3px 0 #ECE9E2">ADD KIT TO CART</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ================= FIELD ARCHIVE ================= -->
+<section class="is-dark" style="padding-top:4rem">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap">
+    <div><div class="eyebrow label">From the field</div><h2 class="d-lg">Tested on<br/>real bites</h2></div>
+    <a class="btn" href="#">Read testimonials →</a>
+  </div>
+  <div class="field" id="field"></div>
+</section>
+
+<!-- ================= CUSTOM SHOP ================= -->
+<section id="custom" class="is-dark custom" style="border-top:1px solid rgba(236,233,226,.16)">
+  <div class="custom-copy">
+    <div class="eyebrow label">Custom shop</div>
+    <h2 class="d-lg">Your colors.<br/>Your unit.<br/><span class="signal">Our stitching.</span></h2>
+    <ol class="steps">
+      <li><div><b>Tell us the job</b><p class="muted">Discipline, dog level, decoy measurements.</p></div></li>
+      <li><div><b>Pick panels &amp; colors</b><p class="muted">Shell colors, patches, unit or club labels.</p></div></li>
+      <li><div><b>We cut and sew it</b><p class="muted">Built by hand in San Antonio and shipped to you.</p></div></li>
+    </ol>
+    <a class="btn btn-signal" href="#contact">Start a custom build →</a>
+  </div>
+  <div class="custom-visual ph stitch contain" id="custom-visual" data-shot="SHOT: custom two-tone suit, studio, front">
+    <img data-src="demanet-kimono-suit-1.webp" alt="Custom Demanet suit" />
+    <div id="tint"></div>
+    <div id="wipe"></div>
+    <div class="swatches" id="swatches" role="group" aria-label="Preview shell color (demo)"></div>
+  </div>
+</section>
+
+<!-- ================= TRUST PILLARS ================= -->
+<section class="pillars">
+  <div><div class="big">2003</div><p class="muted">Manufacturing K9 equipment and selling Demanet bite suits for over two decades.</p></div>
+  <div><div class="big">Hand<br/>made</div><p class="muted">Cut and sewn in San Antonio, Texas with hand-selected materials.</p></div>
+  <div><div class="big">Vet<br/>owned</div><p class="muted">A veteran-owned business building gear for people who work dogs for real.</p></div>
+  <div><div class="big">K9<br/>units</div><p class="muted">Custom designs bought by U.S. Special Operations units and police organizations abroad. Several designs patent-pending.</p></div>
+</section>
+
+</main>
+
+<footer class="is-dark" id="contact">
+  <div class="cols wrap">
+    <div>
+      <a href="#top" class="logo" style="margin-bottom:1.2rem"><span class="logo-mark" style="background:var(--bone);color:var(--carbon)">K</span><span class="logo-word">KURT USA<small style="color:#A3A097">K9 PROTECTION · MFG.</small></span></a>
+      <p class="muted" style="max-width:22rem">Demanet bite suits and K9 training equipment, handmade in San Antonio, TX.</p>
+    </div>
+    <div><h4 class="label">Shop</h4><ul><li><a href="#lineup">Demanet suits</a></li><li><a href="#catalog">Arm &amp; leg sleeves</a></li><li><a href="#catalog">Harnesses &amp; vests</a></li><li><a href="#catalog">Tugs &amp; bite developers</a></li></ul></div>
+    <div><h4 class="label">Help</h4><ul><li><a href="#custom">Custom shop</a></li><li><a href="#">Return &amp; refund policy</a></li><li><a href="#">Testimonials</a></li><li><a href="#">About</a></li></ul></div>
+    <div>
+      <h4 class="label">Contact</h4>
+      <ul class="mono"><li>252 509-4211</li><li>kurtusamfg@gmail.com</li><li>San Antonio, TX 78233</li></ul>
+      <form class="news" id="news"><input type="email" required placeholder="Email for restocks" aria-label="Email" /><button>JOIN</button></form>
+      <p class="mono signal" id="news-msg" style="margin-top:.6rem;min-height:1.2em"></p>
+    </div>
+  </div>
+  <div class="giant" aria-hidden="true">KURT USA</div>
+</footer>
+
+<!-- Cart -->
+<div id="backdrop"></div>
+<aside id="drawer" class="is-dark" aria-label="Cart">
+  <header><span class="label">YOUR CART (<span id="d-count">0</span>)</span><button class="btn btn-sm" id="cart-close">CLOSE ✕</button></header>
+  <div id="cart-items"></div>
+  <footer>
+    <div style="display:flex;justify-content:space-between" class="mono"><span class="muted">SUBTOTAL</span><b id="subtotal">$0</b></div>
+    <p class="mono muted" style="font-size:.7rem">Shipping &amp; taxes calculated at checkout.</p>
+    <button class="btn btn-signal" id="checkout">CHECKOUT →</button>
+  </footer>
+</aside>
+<div id="toast" role="status"></div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger, Flip);
+const IMG = 'https://www.kurtusa.com/wp-content/uploads/2025/09/';
+const money = n => '$' + n.toLocaleString('en-US');
+
+/* ---------- DATA (prices verified on kurtusa.com, Dec 2026) ---------- */
+const CATEGORIES = [
+  { n:'01', t:'Demanet bite suits', s:'PSA · Kimono · Competition · Pants', p:'From $1,495', img:'psa-demanet-suit-1.webp', shot:'PSA suit, studio', go:'#lineup' },
+  { n:'02', t:'Arm & leg sleeves', s:'Puppy → Young dog → Intermediate → Adult', p:'Covers from $65', img:'', shot:'SHOT: adult sleeve, dog on bite, neutral bg', go:'#loadout' },
+  { n:'03', t:'Harnesses & vests', s:'Tactical K-9 Systems (TK9S)', p:'From $525', img:'', shot:'SHOT: TK9S vest on dog, 3/4 view', go:'#loadout' },
+  { n:'04', t:'Tugs, pillows & bite developers', s:'Jute · Panzon · Balls & rewards', p:'From $18', img:'jute-tug-single-handle.jpg', shot:'Jute tug', go:'#loadout' },
+  { n:'05', t:'Muzzles, collars & leads', s:'Agitation muzzles · Leashes · Lines', p:'', img:'', shot:'SHOT: muzzle flat-lay, top-down', go:'#loadout' },
+  { n:'06', t:'Tracking & detection', s:'IGP/IPO articles · Detection gear', p:'From $12', img:'', shot:'SHOT: tracking articles on grass', go:'#loadout' },
+];
+
+const MODELS = [
+  { name:'Semi-Competition', img:'semi-competition-1.webp', price:'See options', best:'Decoys moving from training into trial work', build:'Made to order' },
+  { name:'Competition', img:'competition-1.webp', price:'See options', best:'Trial & competition decoys', build:'Made to order' },
+  { name:'PSA Demanet Suit', img:'psa-demanet-suit-1.webp', price:'$1,695', best:'PSA trials and heavy decoy work', build:'Made to order' },
+  { name:'Demanet Kimono Suit', img:'demanet-kimono-suit-1.webp', price:'$1,495 – $1,615', best:'Kimono cut — sizes and options vary', build:'Made to order' },
+  { name:'Demanet Bite Pants', img:'demanet-pant-1.webp', price:'See options', best:'Leg protection to pair with a jacket', build:'Made to order' },
+];
+
+const DISCIPLINES = ['ALL','PSA DECOY','K9 PATROL','IGP / IPO','PUPPY'];
+const ITEMS = [
+  { id:'psa', name:'PSA Demanet Suit', price:1695, tags:['PSA DECOY'], img:'psa-demanet-suit-1.webp', kit:['PSA DECOY'] },
+  { id:'kim', name:'Demanet Kimono Suit', price:1495, from:true, tags:['PSA DECOY'], img:'demanet-kimono-suit-1.webp', kit:[] },
+  { id:'tk9', name:'Tactical K-9 Systems Vest (TK9S)', price:525, from:true, tags:['K9 PATROL'], img:'', kit:['K9 PATROL'] },
+  { id:'pcs', name:'Plastic Cover Set — Forearm & Leg', price:135, tags:['PSA DECOY','K9 PATROL'], img:'', kit:['PSA DECOY','K9 PATROL'] },
+  { id:'pcf', name:'Plastic Cover — Forearm', price:65, tags:['IGP / IPO','K9 PATROL'], img:'', kit:['IGP / IPO'] },
+  { id:'bng', name:'Bicep Neoprene Gauntlet', price:26, tags:['PSA DECOY','IGP / IPO'], img:'', kit:['PSA DECOY'] },
+  { id:'pnz', name:'The Panzon Bite Pillow', price:44, tags:['PUPPY','IGP / IPO'], img:'', kit:['PUPPY'] },
+  { id:'tug', name:'Two-Handle Tug 8" × 3"', price:18, tags:['PUPPY','K9 PATROL'], img:'jute-tug-single-handle.jpg', kit:['PUPPY','K9 PATROL'] },
+  { id:'bal', name:'KurtUSA Rubber Ball', price:20, tags:['PUPPY','IGP / IPO','K9 PATROL'], img:'', kit:['PUPPY','IGP / IPO'] },
+  { id:'trk', name:'IGP-IPO Tracking Articles Set', price:12, tags:['IGP / IPO'], img:'', kit:['IGP / IPO'] },
+];
+const FIELD = ['IMG_2856-1.webp','IMG_2683-1-1.webp','IMG_2630-1.webp','IMG_2158-1.webp','IMG_1707-1.webp','IMG_6288-1-1.jpeg'];
+const SWATCHES = [
+  { c:'#121311', n:'Black', tint:0 }, { c:'#7B694E', n:'Coyote', tint:.55 },
+  { c:'#9E2A1C', n:'Red', tint:.5 }, { c:'#253242', n:'Navy', tint:.55 }, { c:'#5B5A45', n:'Drab', tint:.5 },
+];
+
+/* ---------- Photo helper: real image or art-directed placeholder ---------- */
+function photo(file, shot, extra=''){
+  return `<div class="ph ${extra} ${file?'':'missing'}" data-shot="${shot}">${file?`<img loading="lazy" src="${IMG+file}" alt="${shot.replace('SHOT: ','')}" onerror="this.parentNode.classList.add('missing')">`:''}</div>`;
+}
+document.querySelectorAll('img[data-src]').forEach(img=>{
+  img.onerror = () => img.parentNode.classList.add('missing');
+  img.src = IMG + img.dataset.src;
+});
+
+/* ---------- Toast ---------- */
+function toast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg;
+  gsap.killTweensOf(t);
+  gsap.timeline().to(t,{opacity:1,y:0,xPercent:-50,x:0,duration:.25,ease:'power4.out'}).to(t,{opacity:0,y:20,duration:.3,delay:2});
+}
+
+/* ---------- CATEGORY INDEX ---------- */
+function initIndex(){
+  const list = document.getElementById('index-list');
+  list.innerHTML = CATEGORIES.map((c,i)=>`
+    <a class="index-row" href="${c.go}" data-i="${i}">
+      <span class="idx">${c.n}</span>
+      <div><div class="d-md">${c.t}</div><div class="muted mono meta" style="margin-top:.4rem">${c.s}</div></div>
+      <span class="mono meta" style="font-weight:700">${c.p}</span>
+      <span class="arrow">→</span>
+      <div class="thumb">${photo(c.img, c.img?c.shot:c.shot,'contain')}</div>
+    </a>`).join('');
+
+  const prev = document.getElementById('cursor-preview');
+  const ph = document.getElementById('preview-ph');
+  const pimg = ph.querySelector('img');
+  pimg.onerror = () => ph.classList.add('missing');
+  const xTo = gsap.quickTo(prev,'x',{duration:.4,ease:'power3.out'});
+  const yTo = gsap.quickTo(prev,'y',{duration:.4,ease:'power3.out'});
+  const rTo = gsap.quickTo(prev,'rotation',{duration:.5,ease:'power3.out'});
+  let lastX = 0;
+  window.addEventListener('mousemove',e=>{
+    const x = e.clientX + 40 + 300 > innerWidth ? e.clientX - 340 : e.clientX + 40;
+    xTo(x); yTo(e.clientY - 190);
+    rTo(gsap.utils.clamp(-8,8,(e.clientX-lastX)*.6)); lastX = e.clientX;
+  });
+  list.querySelectorAll('.index-row').forEach(row=>{
+    const c = CATEGORIES[row.dataset.i];
+    row.addEventListener('mouseenter',()=>{
+      if (innerWidth < 1024) return;
+      ph.classList.remove('missing'); ph.dataset.shot = c.shot;
+      if (c.img){ pimg.src = IMG + c.img; } else { pimg.removeAttribute('src'); ph.classList.add('missing'); }
+      gsap.to(prev,{opacity:1,scale:1,duration:.2,ease:'expo.out'});
+    });
+    row.addEventListener('mouseleave',()=>gsap.to(prev,{opacity:0,scale:.9,duration:.15}));
+  });
+}
+
+/* ---------- SUIT LINEUP ---------- */
+function initLineup(){
+  const vis = document.getElementById('lineup-visual');
+  vis.insertAdjacentHTML('beforeend', MODELS.map((m,i)=>photo(m.img,'SHOT: '+m.name,'contain'+(i===0?' active':''))).join(''));
+  document.getElementById('lineup-models').innerHTML = MODELS.map((m,i)=>`
+    <article class="model" data-i="${i}">
+      <div class="m-ph">${photo(m.img,'SHOT: '+m.name,'contain')}</div>
+      <span class="mono signal">0${i+1} / 0${MODELS.length}</span>
+      <h3 class="d-lg">${m.name}</h3>
+      <div class="price">${m.price}</div>
+      <dl><dt>Best for</dt><dd>${m.best}</dd><dt>Build</dt><dd>${m.build}</dd><dt>Sizing</dt><dd>Standard sizes or made to your measurements</dd></dl>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+        <button class="btn btn-signal add-model" data-i="${i}">${m.price.startsWith('$')?'Add to cart':'Choose options'} →</button>
+        <a class="btn" href="#custom">Customize</a>
+      </div>
+    </article>`).join('');
+
+  const frames = vis.querySelectorAll('.ph');
+  let current = 0;
+  function show(i){
+    if (i === current) return;
+    const dir = i > current ? 1 : -1;
+    const incoming = frames[i], outgoing = frames[current];
+    gsap.killTweensOf([incoming,outgoing]);
+    gsap.set(incoming,{zIndex:2}); gsap.set(outgoing,{zIndex:1});
+    gsap.fromTo(incoming,{clipPath: dir>0?'inset(100% 0 0 0)':'inset(0 0 100% 0)'},{clipPath:'inset(0% 0 0% 0)',duration:.55,ease:'expo.out'});
+    gsap.fromTo(incoming.querySelector('img'),{scale:1.08},{scale:1,duration:.8,ease:'expo.out'});
+    current = i;
+    document.getElementById('lineup-n').textContent = String(i+1).padStart(2,'0');
+  }
+  document.querySelectorAll('.model').forEach((el,i)=>{
+    ScrollTrigger.create({ trigger:el, start:'top 55%', end:'bottom 55%', onToggle:s=>{ if(s.isActive) show(i); } });
+  });
+  document.querySelectorAll('.add-model').forEach(b=>b.addEventListener('click',()=>{
+    const m = MODELS[b.dataset.i];
+    if (!m.price.startsWith('$')) { toast('DEMO: OPENS PRODUCT PAGE FOR OPTIONS'); return; }
+    addToCart({ id:'suit-'+b.dataset.i, name:m.name, price:parseInt(m.price.replace(/[^0-9]/g,'').slice(0,4)), img:m.img });
+    openCart();
+  }));
+}
+
+/* ---------- LOADOUT (Flip) ---------- */
+let disc = 'ALL';
+const inKit = new Set();
+function presetKit(d){
+  inKit.clear();
+  ITEMS.forEach(it=>{ if (d==='ALL' ? false : it.kit.includes(d)) inKit.add(it.id); });
+}
+function visibleItems(){ return ITEMS.filter(it=>disc==='ALL'||it.tags.includes(disc)); }
+function initLoadout(){
+  document.getElementById('filters').innerHTML = DISCIPLINES.map(d=>`<button class="chip" aria-pressed="${d==='ALL'}" data-d="${d}">${d==='ALL'?'All gear':d}</button>`).join('');
+  document.getElementById('grid').innerHTML = ITEMS.map(it=>`
+    <article class="card" data-id="${it.id}">
+      ${photo(it.img,'SHOT: '+it.name,'contain')}
+      <div class="body">
+        <h3>${it.name}</h3>
+        <div class="tags">${it.tags.join(' · ')}</div>
+        <div class="foot">
+          <span class="price">${it.from?'from ':''}${money(it.price)}</span>
+          <label class="kit-toggle">KIT <input type="checkbox" data-id="${it.id}" /></label>
+        </div>
+        <button class="btn btn-sm add-one" data-id="${it.id}" style="width:100%">+ Add</button>
+      </div>
+    </article>`).join('');
+
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>setDisc(c.dataset.d)));
+  document.querySelectorAll('.kit-toggle input').forEach(ch=>ch.addEventListener('change',()=>{
+    ch.checked ? inKit.add(ch.dataset.id) : inKit.delete(ch.dataset.id); updateKit();
+  }));
+  document.querySelectorAll('.add-one').forEach(b=>b.addEventListener('click',()=>{
+    const it = ITEMS.find(i=>i.id===b.dataset.id); addToCart(it); toast('ADDED · '+it.name.toUpperCase());
+  }));
+  document.getElementById('add-kit').addEventListener('click',()=>{
+    const sel = visibleItems().filter(i=>inKit.has(i.id));
+    if (!sel.length) return toast('PICK A DISCIPLINE OR TICK ITEMS FIRST');
+    sel.forEach(addToCart); openCart();
+  });
+  updateKit();
+}
+function setDisc(d){
+  disc = d; presetKit(d);
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c.dataset.d===d));
+  const cards = gsap.utils.toArray('.card');
+  const state = Flip.getState(cards);
+  cards.forEach(c=>{ const it = ITEMS.find(i=>i.id===c.dataset.id); c.classList.toggle('hidden', !(d==='ALL'||it.tags.includes(d))); });
+  Flip.from(state,{ duration:.6, ease:'expo.out', stagger:.025, absolute:true,
+    onEnter: els=>gsap.fromTo(els,{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:'power4.out'}),
+    onLeave: els=>gsap.to(els,{opacity:0,scale:.92,duration:.2}) });
+  updateKit();
+}
+function updateKit(){
+  document.querySelectorAll('.kit-toggle input').forEach(ch=>ch.checked = inKit.has(ch.dataset.id));
+  const sel = visibleItems().filter(i=>inKit.has(i.id));
+  document.getElementById('k-disc').textContent = disc;
+  document.getElementById('k-count').textContent = sel.length + ' ITEMS';
+  const tot = document.getElementById('k-total');
+  const target = sel.reduce((s,i)=>s+i.price,0);
+  const o = { v: parseInt(tot.textContent.replace(/[^0-9]/g,''))||0 };
+  gsap.to(o,{ v:target, duration:.5, ease:'power3.out', onUpdate:()=>tot.textContent = money(Math.round(o.v)) });
+}
+
+/* ---------- CART ---------- */
+let cart = [];
+function addToCart(it){
+  const ex = cart.find(c=>c.id===it.id);
+  ex ? ex.qty++ : cart.push({ id:it.id, name:it.name, price:it.price, img:it.img, qty:1 });
+  renderCart();
+  gsap.fromTo('#cart-count',{scale:1.8,backgroundColor:'#ECE9E2'},{scale:1,backgroundColor:'#E0531F',duration:.4,ease:'back.out(3)'});
+}
+function renderCart(){
+  const q = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cart-count').textContent = q;
+  document.getElementById('d-count').textContent = q;
+  document.getElementById('subtotal').textContent = money(cart.reduce((s,i)=>s+i.price*i.qty,0));
+  const box = document.getElementById('cart-items');
+  if (!cart.length){ box.innerHTML = `<p class="muted" style="padding:2.5rem 0">Your cart is empty. Start with a suit or a kit.</p>`; return; }
+  box.innerHTML = cart.map(i=>`
+    <div class="c-item">
+      ${photo(i.img||'','','contain')}
+      <div><div style="font-weight:700;line-height:1.25">${i.name}</div>
+        <div class="qty"><button data-a="-" data-id="${i.id}" aria-label="Decrease">−</button><span>${i.qty}</span><button data-a="+" data-id="${i.id}" aria-label="Increase">+</button></div></div>
+      <b class="mono">${money(i.price*i.qty)}</b>
+    </div>`).join('');
+  box.querySelectorAll('.qty button').forEach(b=>b.addEventListener('click',()=>{
+    const it = cart.find(c=>c.id===b.dataset.id);
+    it.qty += b.dataset.a==='+'?1:-1;
+    if (it.qty<=0) cart = cart.filter(c=>c!==it);
+    renderCart();
+  }));
+}
+function openCart(){
+  gsap.to('#backdrop',{autoAlpha:1,duration:.25});
+  gsap.to('#drawer',{x:0,duration:.45,ease:'expo.out'});
+}
+function closeCart(){
+  gsap.to('#drawer',{x:'100%',duration:.3,ease:'power3.in'});
+  gsap.to('#backdrop',{autoAlpha:0,duration:.25});
+}
+
+/* ---------- CUSTOM SHOP swatch wipe ---------- */
+function initCustom(){
+  const box = document.getElementById('swatches');
+  box.innerHTML = SWATCHES.map((s,i)=>`<button class="sw" style="background:${s.c}" aria-label="${s.n}" aria-pressed="${i===0}" data-i="${i}"></button>`).join('');
+  box.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{
+    const s = SWATCHES[b.dataset.i];
+    box.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    gsap.timeline()
+      .fromTo('#wipe',{clipPath:'polygon(0 0,0 0,-20% 100%,-20% 100%)'},{clipPath:'polygon(0 0,120% 0,100% 100%,0 100%)',duration:.22,ease:'power4.in',
+        onComplete:()=>gsap.set('#tint',{backgroundColor:s.c,opacity:s.tint})})
+      .to('#wipe',{clipPath:'polygon(120% 0,120% 0,100% 100%,100% 100%)',duration:.3,ease:'expo.out'});
+  }));
+}
+
+/* ---------- FIELD + MARQUEE ---------- */
+function initField(){
+  document.getElementById('field').innerHTML = FIELD.map((f,i)=>photo(f,'FIELD PHOTO 0'+(i+1))).join('');
+  const words = ['Built to take the bite','Handmade in Texas','Veteran-owned','Since 2003','Demanet bite suits'];
+  const html = words.map(w=>`<span>${w}</span>`).join('');
+  document.getElementById('marquee').innerHTML = html + html;
+}
+
+/* ---------- MOTION CHOREOGRAPHY ---------- */
+function initMotion(){
+  const mm = gsap.matchMedia();
+
+  mm.add({ motion:'(prefers-reduced-motion: no-preference)', desktop:'(min-width: 1024px)' }, ctx=>{
+    const { motion, desktop } = ctx.conditions;
+    if (!motion) return;
+
+    /* 1. Hero — "impact" entrance: plates slam in, stack shudders once */
+    const tl = gsap.timeline({ defaults:{ ease:'power4.out' } });
+    tl.from('.hero h1 .ln>span',{ yPercent:110, duration:.8, stagger:.09 })
+      .fromTo('.plate-3',{ x:80, y:80, opacity:0 },{ x:24, y:24, opacity:1, duration:.5 }, .15)
+      .fromTo('.plate-2',{ x:50, y:50, opacity:0 },{ x:12, y:12, opacity:1, duration:.5 }, .25)
+      .from('.plate-1',{ y:-70, opacity:0, duration:.42, ease:'power4.in' }, .35)
+      .to('#stack',{ keyframes:{ x:[0,-7,6,-3,2,0], y:[0,4,-2,1,0,0] }, duration:.32, ease:'none' })
+      .from('.hero-ctas .btn, .proof div',{ y:20, opacity:0, stagger:.05, duration:.5 }, '-=.3');
+
+    /* 2. Hero — scroll separates the protection layers (desktop) */
+    if (desktop){
+      gsap.timeline({ scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:.5 } })
+        .to('.plate-2',{ x:34, y:34, ease:'none' },0)
+        .to('.plate-3',{ x:68, y:68, ease:'none' },0)
+        .to('.plate-1',{ x:-16, y:-16, ease:'none' },0)
+        .to('.layer-tag',{ opacity:1, stagger:.08, ease:'none' },0.1);
+    }
+
+    /* 3. Layers — pinned bite: tooth drives down, sheets compress, list lights up */
+    const sheets = gsap.utils.toArray('.cut .sheet');
+    const items = gsap.utils.toArray('#layer-list li');
+    gsap.set(sheets[0],{ yPercent:-120 }); gsap.set(sheets[2],{ yPercent:120 });
+    const lt = gsap.timeline({ scrollTrigger:{
+      trigger:'#layers', start:'top top', end: desktop ? '+=160%' : '+=90%', scrub:.6, pin:true,
+      onUpdate:s=>{ const k = Math.min(2, Math.floor(s.progress*3.2)); items.forEach((li,i)=>li.classList.toggle('on', i<=k)); }
+    }});
+    lt.from(sheets,{ opacity:0, x:i=>[-80,80,-80][i], stagger:.15, duration:.6, ease:'power3.out' })
+      .fromTo('#tooth',{ yPercent:-40 },{ yPercent:62, duration:1, ease:'power2.in' })
+      .to(sheets,{ yPercent:(i)=>[-104,0,104][i], scaleY:i=>[.92,.72,.95][i], duration:.35, ease:'power4.out' }, '-=.12')
+      .to(sheets[1],{ backgroundColor:'#E0531F', duration:.2 }, '<')
+      .to('#tooth',{ yPercent:30, duration:.5, ease:'expo.out' })
+      .to(sheets,{ scaleY:1, duration:.5, ease:'elastic.out(1,.5)' }, '<')
+      .to(sheets[1],{ backgroundColor:'#5B5A45', duration:.4 }, '<');
+
+    /* 4. Section headings — hard mask reveal */
+    gsap.utils.toArray('.sec-head h2').forEach(h=>{
+      gsap.from(h,{ clipPath:'inset(0 0 100% 0)', y:40, duration:.7, ease:'expo.out', scrollTrigger:{ trigger:h, start:'top 85%' } });
+    });
+
+    /* 5. Index rows slide in like rack slots */
+    gsap.from('.index-row',{ x:-40, opacity:0, stagger:.06, duration:.6, ease:'power4.out', scrollTrigger:{ trigger:'#index-list', start:'top 80%' } });
+
+    /* 6. Pillars count/slam */
+    gsap.from('.pillars .big',{ y:60, opacity:0, stagger:.08, duration:.6, ease:'power4.out', scrollTrigger:{ trigger:'.pillars', start:'top 80%' } });
+  });
+
+  /* 7. Velocity-reactive marquee (always on, gentle when reduced motion) */
+  const mq = gsap.to('#marquee',{ xPercent:-50, repeat:-1, duration:28, ease:'none' });
+  const skew = gsap.quickTo('#marquee','skewX',{ duration:.3, ease:'power3.out' });
+  ScrollTrigger.create({ trigger:'.marquee', start:'top bottom', end:'bottom top', onUpdate:s=>{
+    const v = s.getVelocity(), dir = v < 0 ? -1 : 1;
+    const ts = gsap.utils.clamp(1, 6, 1 + Math.abs(v)/400) * dir;
+    gsap.to(mq,{ timeScale:ts, duration:.2, overwrite:true,
+      onComplete:()=>gsap.to(mq,{ timeScale:dir, duration:1.2, ease:'power2.out' }) });
+    skew(gsap.utils.clamp(-10,10,v/250));
+  }});
+}
+
+/* ---------- BOOT ---------- */
+window.addEventListener('DOMContentLoaded',()=>{
+  initIndex(); initLoadout(); initField(); initCustom(); renderCart(); initMotion(); initLineup();
+  document.getElementById('cart-open').onclick = openCart;
+  document.getElementById('cart-close').onclick = closeCart;
+  document.getElementById('backdrop').onclick = closeCart;
+  document.getElementById('checkout').onclick = ()=>toast(cart.length ? 'DEMO · CHECKOUT NOT CONNECTED' : 'YOUR CART IS EMPTY');
+  const menu = document.getElementById('mobile-menu');
+  document.getElementById('menu-open').onclick = ()=>gsap.to(menu,{y:'100%',duration:.45,ease:'expo.out'});
+  const closeMenu = ()=>gsap.to(menu,{y:0,duration:.3,ease:'power3.in'});
+  document.getElementById('menu-close').onclick = closeMenu;
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+  document.getElementById('news').addEventListener('submit',e=>{ e.preventDefault(); document.getElementById('news-msg').textContent='YOU\'RE ON THE RESTOCK LIST (DEMO).'; e.target.reset(); });
+  addEventListener('load',()=>{ ScrollTrigger.sort(); ScrollTrigger.refresh(); });
+});
+</script>
+</body>
+</html>
